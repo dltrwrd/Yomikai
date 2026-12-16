@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Releases — Yomikai</title>
+<meta name="description" content="What changed in each version of the Yomikai desktop app.">
+<meta name="theme-color" content="#0b0a0f">
+<link rel="icon" href="assets/icon.png">
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link rel="stylesheet" href="https://fonts.bunny.net/css?family=figtree:400,500,600,800,900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="wrap"></header>
+<main class="wrap page">
+  <h1>What’s <span>new</span></h1>
+  <p class="lead">Every version of the desktop app. Installed apps ask to update themselves.</p>
+  <div id="list" aria-live="polite"><p class="note">Loading releases…</p></div>
+</main>
+<footer class="wrap"></footer>
+<script src="site.js"></script>
+<script>
+  const list = document.getElementById("list");
+  const make = (tag, text, parent) => parent.appendChild(Object.assign(document.createElement(tag), { textContent: text }));
+  // Notes are plain Markdown headings, bullets and lines; they are added as text, never as HTML.
+  const notes = (body, parent) => {
+    let ul;
+    for (const line of (body || "").split(/\r?\n/)) {
+      if (/^\s*[-*] /.test(line)) make("li", line.replace(/^\s*[-*] /, ""), (ul ??= make("ul", "", parent)));
+      else if (line.trim()) { ul = undefined; make(/^#+ /.test(line) ? "h3" : "p", line.replace(/^#+ /, "").replace(/\*\*/g, ""), parent); }
+    }
+  };
+  const fallback = (text) => {
+    list.replaceChildren();
+    const p = make("p", text + " ", list);
+    make("a", "See releases on GitHub", p).href = releasesUrl;
+  };
+  api("/releases?per_page=30")
+    .then((all) => {
+      const releases = all.filter((r) => !r.draft && !r.prerelease);
+      if (!releases.length) return fallback("No releases yet.");
+      list.replaceChildren();
+      for (const release of releases) {
+        const card = make("article", "", list);
+        card.id = release.tag_name;
+        make("h2", "Version " + versionOf(release), card);
+        make("time", new Date(release.published_at).toLocaleDateString("en", { dateStyle: "long" }), card).dateTime = release.published_at;
+        notes(release.body, card);
+        const files = make("div", "", card);
+        files.className = "files";
+        for (const asset of release.assets.filter((a) => !a.name.endsWith(".json"))) {
+          const link = make("a", `${asset.name} (${(asset.size / 1048576).toFixed(1)} MB)`, files);
+          link.className = "btn";
+          link.href = asset.browser_download_url;
+        }
+      }
+    })
+    .catch(() => fallback("The list could not be loaded."));
+</script>
+</body>
+</html>
