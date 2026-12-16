@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yomikai — Anime and manga in one app</title>
+<meta name="description" content="Watch anime and read manga in one app, with your place saved on every device. Get Yomikai for Windows or open it in your browser.">
+<meta property="og:title" content="Yomikai — Anime and manga in one app">
+<meta property="og:description" content="One library for what you watch and what you read.">
+<!-- Link previews need full addresses: change these if a custom domain is added. -->
+<meta property="og:url" content="https://dltrwrd.github.io/Yomikai/">
+<meta property="og:image" content="https://dltrwrd.github.io/Yomikai/assets/shot-home.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0a0f">
+<link rel="icon" href="assets/icon.png">
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link rel="stylesheet" href="https://fonts.bunny.net/css?family=figtree:400,500,600,800,900&display=swap">
+<style>
+  :root { --bg: #0a0a0f; --panel: #111118; --raised: #1c1b24; --line: #24232d; --text: #f5f4f7; --muted: #a5a3af; --red: #dc2626; }
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; overflow-x: clip; }
+  body { background: var(--bg); color: var(--text); font: 17px/1.65 Figtree, system-ui, sans-serif; overflow-x: hidden; }
+  a { color: inherit; }
+  img { display: block; max-width: 100%; height: auto; }
+  svg { width: 18px; height: 18px; fill: currentColor; }
+  :focus-visible { outline: 2px solid #f87171; outline-offset: 3px; }
+  .wrap { width: min(1180px, 100% - 40px); margin-inline: auto; }
+  h1, h2, h3 { font-weight: 900; letter-spacing: -.025em; text-wrap: balance; }
+  h1 { font-size: clamp(2.6rem, 7vw, 5rem); line-height: 1.02; }
+  h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; }
+
+  header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 22px; }
+  .brand img { height: 40px; width: auto; }
+  .dropdown { position: relative; }
+  .split { display: flex; gap: 2px; }
+  .split > a { border-radius: 12px 0 0 12px; }
+  .split > button { width: 48px; padding: 0; border-radius: 0 12px 12px 0; }
+  h1 span, h2 span { color: #ef4444; }
+  .menu { position: absolute; z-index: 30; top: calc(100% + 8px); right: 0; width: 300px; max-width: calc(100vw - 32px); padding: 6px; border: 1px solid var(--line); border-radius: 12px; background: var(--raised); text-align: left; visibility: hidden; opacity: 0; translate: 0 -6px; transition: opacity .15s, translate .15s, visibility .15s; }
+  .dropdown.open .menu { visibility: visible; opacity: 1; translate: 0; }
+  .menu a { text-decoration: none; display: flex; align-items: center; gap: 12px; padding: 9px 12px; border-radius: 8px; line-height: 1.35; color: var(--text); }
+  .menu a:hover { background: #2a2935; }
+  .menu svg { flex: none; width: 20px; height: 20px; }
+  .menu b { display: block; }
+  .menu small { display: block; font-size: 13px; font-weight: 500; color: var(--muted); }
+  nav { display: flex; align-items: center; gap: 30px; font-size: 15px; font-weight: 600; color: var(--muted); }
+  nav a { text-decoration: none; }
+  nav a:hover { color: var(--text); }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 48px; padding: 0 24px; border-radius: 12px; border: 1px solid rgb(255 255 255 / .15); background: rgb(255 255 255 / .05); color: rgb(255 255 255 / .85); font: 700 15px Figtree, system-ui, sans-serif; text-decoration: none; cursor: pointer; transition: background-color .15s, scale .15s; }
+  .btn:active { scale: .95; }
+  .btn:hover { background: rgb(255 255 255 / .1); }
+  .btn-red { background: var(--red); border-color: transparent; color: #fff; }
+  .btn-red:hover { background: #ef4444; }
+  nav .btn { height: 36px; padding: 0 16px; font-size: 13px; }
+
+  .hero { text-align: center; padding-top: 56px; }
+  .lead { color: var(--muted); font-size: clamp(1.05rem, 2vw, 1.25rem); max-width: 52ch; margin: 22px auto 0; }
+  .actions .menu { left: 50%; right: auto; margin-left: -150px; }
+  .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 32px; }
+  .note { margin-top: 14px; font-size: 14px; color: var(--muted); }
+
+  .window { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--panel); }
+  .window .bar { display: flex; gap: 7px; padding: 11px 14px; border-bottom: 1px solid var(--line); }
+  .window .bar i { width: 11px; height: 11px; border-radius: 50%; background: #34323d; }
+  .phone { border: 7px solid #24222c; border-radius: 38px; overflow: hidden; background: var(--bg); }
+  .showcase { position: relative; margin-top: 64px; padding-right: 70px; padding-bottom: 40px; text-align: left; }
+  .showcase .phone { position: absolute; right: 0; bottom: 0; width: 21%; }
+
+  section { padding-top: 130px; scroll-margin-top: 20px; }
+  .feature { display: grid; grid-template-columns: 2fr 3fr; gap: 56px; align-items: center; }
+  .feature.flip { grid-template-columns: 3fr 2fr; }
+  .feature p { color: var(--muted); margin-top: 18px; max-width: 44ch; }
+  .feature ul { list-style: none; padding: 0; margin-top: 24px; display: grid; gap: 10px; font-weight: 600; font-size: 16px; }
+  .feature li { display: flex; gap: 12px; align-items: baseline; }
+  .feature li::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 2px; background: var(--red); }
+
+  .center { text-align: center; }
+  .demo { display: block; width: 100%; height: auto; margin-top: 40px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 48px; text-align: left; }
+  .grid article { background: var(--panel); border-radius: 12px; padding: 24px; }
+  .grid h3 { font-size: 1.15rem; letter-spacing: -.01em; }
+  .grid p { color: var(--muted); font-size: 15px; margin-top: 8px; }
+
+  .faq { max-width: 760px; }
+  .faq h2 { text-align: center; margin-bottom: 30px; }
+  details { margin-top: 10px; padding: 16px 20px; border-radius: 12px; background: var(--panel); border: 1px solid rgb(255 255 255 / .06); }
+  summary { cursor: pointer; font-weight: 800; }
+  details p { color: var(--muted); margin-top: 10px; }
+
+  .last { margin-top: 130px; padding: 76px 24px; text-align: center; border-radius: 12px; background: var(--panel); }
+  footer { padding-block: 36px 48px; font-size: 14px; color: var(--muted); text-align: center; }
+  .links { display: flex; justify-content: center; gap: 28px; margin-bottom: 14px; font-weight: 600; font-size: 15px; }
+  .links a { text-decoration: none; }
+  .links a:hover { color: var(--text); }
+
+  @media (max-width: 860px) {
+    nav { gap: 12px; }
+    nav [data-repo] { display: none; }
+    .brand img { height: 30px; }
+    .hero { padding-top: 28px; }
+    .actions > * { flex: 1 1 100%; }
+    .split > a { flex: 1; }
+    .actions .menu { left: 0; margin-left: 0; width: 100%; }
+    .showcase { margin-top: 44px; padding-right: 24px; padding-bottom: 36px; }
+    .showcase .phone { width: 30%; border-width: 4px; border-radius: 20px; }
+    .feature, .feature.flip { grid-template-columns: 1fr; gap: 32px; }
+    .feature.flip > :first-child { order: 2; }
+    /* Desktop shots are unreadable this small, so phones see phone screens. */
+    .showcase { padding: 0; }
+    .showcase .window { display: none; }
+    .showcase .phone, .feature .window { position: static; width: min(300px, 82%); margin-inline: auto; border: 7px solid #24222c; border-radius: 34px; }
+    .feature .window .bar { display: none; }
+    .grid { grid-template-columns: 1fr; }
+    section, .last { padding-top: 84px; }
+    .last { margin-top: 84px; padding-top: 52px; padding-bottom: 52px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn, .menu { transition: none; } }
+</style>
+</head>
+<body>
+<header class="wrap">
+  <a class="brand" href="./"><img src="assets/wordmark.png" alt="Yomikai" width="473" height="143"></a>
+  <nav aria-label="Main">
+    <a href="#faq">FAQ</a>
+    <a class="btn" data-repo href="#">★ <span data-stars>Star</span></a>
+    <div class="dropdown">
+      <button class="btn btn-red" type="button" aria-expanded="false" aria-controls="downloads">Download <span aria-hidden="true">▾</span></button>
+      <div class="menu" id="downloads">
+        <a data-download href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.6 10.4 4.6v6.9H3zM11.4 4.4 21 3v8.5h-9.6zM3 12.5h7.4v6.9L3 18.4zM11.4 12.5H21V21l-9.6-1.4z"/></svg><span><b>Windows</b><small><span data-download-label>Installer for 10 and 11</span></small></span></a>
+        <a href="https://yomikai.xyz"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.8-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6-.1 0-2.500-1-2.500-3.800zM14.100 5.800c.6-.8 1.1-1.800 1-2.800-.9 0-2.100.6-2.700 1.400-.6.700-1.100 1.700-1 2.700 1 .1 2-.5 2.700-1.300z"/></svg><span><b>macOS</b><small>Not yet. Use the web app</small></span></a>
+        <a href="https://yomikai.xyz"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2c-2.600 0-4 2-4 4.700 0 1.800.1 2.600-.9 4.100-1.400 2-2.600 3.900-2.600 5.700 0 .5.1.9.3 1.200l-1.600 1.700c-.4.6 0 1.200.7 1.300l3.100.8c.9.2 1.600-.1 2-.7.9.2 2 .3 3 .3s2.1-.1 3-.3c.4.6 1.100.9 2 .7l3.100-.8c.7-.1 1.100-.7.7-1.300l-1.600-1.700c.2-.3.3-.7.3-1.200 0-1.800-1.200-3.700-2.600-5.700-1-1.500-.9-2.300-.9-4.100C16 4 14.600 2 12 2zm-1.500 4a.9 1.100 0 1 1 0 2.200.9 1.100 0 0 1 0-2.200zm3 0a.9 1.100 0 1 1 0 2.200.9 1.100 0 0 1 0-2.200zM12 9c1 0 2.300.8 2.300 1.300S13 11.800 12 11.800s-2.300-1-2.300-1.500S11 9 12 9zm0 4.500c2 0 3.200 2 3.200 4 0 1.500-1.400 2.200-3.200 2.200s-3.200-.7-3.200-2.200c0-2 1.200-4 3.200-4z"/></svg><span><b>Linux</b><small>Not yet. Use the web app</small></span></a>
+        <a href="https://yomikai.xyz"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M7.300 3.200a.6.6 0 0 1 1 0L9.600 5.400a7 7 0 0 1 4.800 0l1.300-2.200a.6.6 0 1 1 1 .6L15.500 6c2 1.300 3.400 3.500 3.500 6H5c.1-2.500 1.500-4.700 3.500-6L7.300 3.800a.6.6 0 0 1 0-.6zM9 8.300a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm6 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2zM5 13.200h14V19a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/></svg><span><b>Android</b><small>Open, then “Install app”</small></span></a>
+        <a href="https://yomikai.xyz"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm0 3v13h8V5zm2.500 14.500a.6.6 0 0 0 0 1.2h3a.6.6 0 0 0 0-1.2z"/></svg><span><b>iPhone and iPad</b><small>Open, then “Add to Home Screen”</small></span></a>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <h1>Your anime and manga,<br><span>in one app.</span></h1>
+    <p class="lead">Watch an episode, read the next chapter, and pick up where you stopped on any device.</p>
+    <div class="actions">
+      <div class="dropdown">
+        <div class="split">
+          <a class="btn btn-red" data-download href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.6 10.4 4.6v6.9H3zM11.4 4.4 21 3v8.5h-9.6zM3 12.5h7.4v6.9L3 18.4zM11.4 12.5H21V21l-9.6-1.4z"/></svg><span data-download-label>Download for Windows</span></a>
+          <button class="btn btn-red" type="button" aria-expanded="false" aria-label="Other platforms"><span aria-hidden="true">▾</span></button>
+        </div>
+      </div>
+      <a class="btn" href="https://yomikai.xyz">Open in browser</a>
+    </div>
+    <p class="note" data-version role="status">Free for Windows 10 and 11</p>
+    <div class="showcase">
+      <figure class="window"><div class="bar"><i></i><i></i><i></i></div><img src="assets/shot-home.jpg" width="1440" height="900" alt="Yomikai home screen with a featured anime and the trending list" fetchpriority="high"></figure>
+      <div class="phone"><img src="assets/shot-phone.jpg" width="390" height="844" alt="Yomikai on a phone"></div>
+    </div>
+  </div>
+
+  <section class="center" id="demo">
+    <h2>See it in <span>under 30 seconds</span></h2>
+    <video class="demo" controls playsinline preload="none" poster="assets/demo-poster.jpg" width="1280" height="720" aria-label="Yomikai demo video">
+      <source src="assets/demo.mp4" type="video/mp4">
+    </video>
+  </section>
+
+  <section class="feature" id="anime">
+    <div>
+      <h2>Press play and <span>keep going</span></h2>
+      <p>The player, the episode list and your library sit on one screen.</p>
+      <ul><li>Sub and dub</li><li>Resumes at the same second</li><li>One tap to add it to your library</li></ul>
+    </div>
+    <figure class="window"><div class="bar"><i></i><i></i><i></i></div><picture><source media="(max-width: 860px)" srcset="assets/phone-player.jpg" width="390" height="844"><img src="assets/shot-player.jpg" width="1440" height="900" alt="The episode player with subtitles and the episode list" loading="lazy"></picture></figure>
+  </section>
+
+  <section class="feature flip" id="manga">
+    <figure class="window"><div class="bar"><i></i><i></i><i></i></div><picture><source media="(max-width: 860px)" srcset="assets/phone-reader.jpg" width="390" height="844"><img src="assets/shot-reader.jpg" width="1440" height="900" alt="The manga reader with the chapter list and reader settings" loading="lazy"></picture></figure>
+    <div>
+      <h2>Then read <span>what comes next</span></h2>
+      <p>Manga and manhwa sit beside your anime, in the same library.</p>
+      <ul><li>Webtoon or paged reading, at the width you like</li><li>Remembers your chapter and page</li><li>Syncs with MyAnimeList and AniList</li></ul>
+    </div>
+  </section>
+
+  <section class="center" id="desktop">
+    <h2>What the <span>desktop app</span> adds</h2>
+    <div class="grid">
+      <article><h3>No pop-up windows</h3><p>Ads that try to open a window or take over the screen are stopped.</p></article>
+      <article><h3>Sign in through your browser</h3><p>Use the account you are already signed in to.</p></article>
+      <article><h3>Discord presence</h3><p>Friends can see the episode or chapter you have open.</p></article>
+      <article><h3>Watch together</h3><p>Hangout rooms with screen share, voice and live chat.</p></article>
+      <article><h3>Updates itself</h3><p>It asks when a new version is ready and installs it for you.</p></article>
+      <article><h3>Small and light</h3><p>The installer is about 3 MB and remembers your window size.</p></article>
+    </div>
+  </section>
+
+  <section class="faq wrap" id="faq">
+    <h2>Common <span>questions</span></h2>
+    <details><summary>Windows says it protected my PC. Is that normal?</summary><p>The installer is not code-signed yet, so SmartScreen warns about it. Choose “More info”, then “Run anyway”. Only do this for the installer you downloaded from this page.</p></details>
+      <details><summary>Is there an app for Mac, Android or iPhone?</summary><p>Not yet. Open Yomikai in your browser and use “Add to Home Screen” or “Install” to get it as an app.</p></details>
+      <details><summary>Do I need an account?</summary><p>You can look around without one. An account saves your library and your progress.</p></details>
+    <details><summary>Where do I ask for help or report a bug?</summary><p>Join the <a href="https://discord.gg/CtyrFzNvph" rel="noopener">Yomikai Discord server</a>.</p></details>
+      <details><summary>Does the app update itself?</summary><p>It asks when a new version is ready, and installs it when you say yes.</p></details>
+  </section>
+
+  <div class="last">
+    <h2>One more episode. <span>Or one more chapter.</span></h2>
+    <div class="actions">
+      <a class="btn btn-red" data-download href="#"><span data-download-label>Download for Windows</span></a>
+      <a class="btn" data-repo href="#">★ Star on GitHub</a>
+    </div>
+  </div>
+</main>
+
+<footer class="wrap">
+  <p class="links"><a href="https://discord.gg/CtyrFzNvph" rel="noopener">Discord</a><a data-releases href="#">What’s new</a><a href="https://yomikai.xyz">Web app</a></p>
+  <p>© <span data-year></span> Yomikai. Anime and manga titles and artwork belong to their owners.</p>
+</footer>
+
+<script>
+  // The one place to change if the public repository is renamed.
+  const REPO = "dltrwrd/Yomikai";
+  const releases = `https://github.com/${REPO}/releases`;
+  const set = (selector, run) => document.querySelectorAll(selector).forEach(run);
+
+  // The hero menu is a copy of the header one, made before the links below are filled in.
+  document.querySelector("main .dropdown").append(document.querySelector("header .menu").cloneNode(true));
+  set("main .menu", (el) => el.removeAttribute("id"));
+
+  set(".dropdown", (dropdown) => {
+    const toggle = dropdown.querySelector("button");
+    const open = (value) => {
+      dropdown.classList.toggle("open", value);
+      toggle.setAttribute("aria-expanded", value);
+    };
+    toggle.addEventListener("click", () => open(!dropdown.classList.contains("open")));
+    document.addEventListener("click", (event) => dropdown.contains(event.target) || open(false));
+    dropdown.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape") return;
+      open(false);
+      toggle.focus();
+    });
+  });
+
+  set("[data-repo]", (a) => (a.href = `https://github.com/${REPO}`));
+  set("[data-download]", (a) => (a.href = `${releases}/latest/download/Yomikai-Setup.exe`));
+  set("[data-releases]", (a) => (a.href = releases));
+  set("[data-year]", (el) => (el.textContent = new Date().getFullYear()));
+
+  fetch(`https://api.github.com/repos/${REPO}`)
+    .then((response) => (response.ok ? response.json() : null))
+    .then((repo) => repo?.stargazers_count && set("[data-stars]", (el) => (el.textContent = repo.stargazers_count)))
+    .catch(() => {});
+
+  fetch(`https://api.github.com/repos/${REPO}/releases/latest`)
+    .then(async (response) => {
+      const note = document.querySelector("[data-version]");
+      if (response.status === 404) {
+        note.textContent = "The Windows app is coming soon. Yomikai already works in your browser.";
+        set("[data-download]", (a) => (a.href = releases));
+        set("[data-download-label]", (el) => (el.textContent = el.closest(".menu") ? "Coming soon" : "Windows app coming soon"));
+      } else if (response.ok) {
+        const release = await response.json();
+        note.textContent = `Version ${release.tag_name.replace(/^v/, "")}, free for Windows 10 and 11`;
+      }
+    })
+    .catch(() => {}); // The download link still works without the version text.
+</script>
+</body>
+</html>
