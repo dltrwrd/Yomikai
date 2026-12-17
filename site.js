@@ -156,7 +156,7 @@ api("/releases/latest")
   });
 
 // Release text comes from GitHub, so it only ever goes in as text.
-const make = (tag, text) => Object.assign(document.createElement(tag), { textContent: text });
+const textElement = (tag, text) => Object.assign(document.createElement(tag), { textContent: text });
 function showNews(releases) {
   const section = document.querySelector("#new");
   if (!section) return;
@@ -168,8 +168,8 @@ function showNews(releases) {
   }
   for (const [line, release] of [...lines].slice(0, 3)) {
     const platform = release.tag_name.startsWith("android-") ? "Android" : release.tag_name.startsWith("ios-") ? "iPhone and iPad" : "Desktop";
-    const item = make("li", line);
-    item.append(make("small", `${platform} ${versionOf(release)}`));
+    const item = textElement("li", line);
+    item.append(textElement("small", `${platform} ${versionOf(release)}`));
     section.querySelector(".news").append(item);
   }
   section.hidden = !lines.size;
@@ -178,7 +178,7 @@ function showSums(found) {
   const box = document.querySelector(".sums");
   const signed = found.filter(({ file }) => file.digest?.startsWith("sha256:"));
   if (!box || !signed.length) return;
-  for (const { file } of signed) box.querySelector("dl").append(make("dt", file.name), make("dd", file.digest.slice(7)));
+  for (const { file } of signed) box.querySelector("dl").append(textElement("dt", file.name), textElement("dd", file.digest.slice(7)));
   box.hidden = false;
 }
 

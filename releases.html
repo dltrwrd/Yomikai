@@ -31,6 +31,7 @@
 <main class="wrap page">
   <h1>What’s <span>new</span></h1>
   <p class="lead">Every version of the Yomikai apps. Installed apps tell you when there is a new one.</p>
+  <section id="latest" class="latest" hidden><h2>Latest downloads</h2><div></div></section>
   <div class="filters" role="group" aria-label="Show releases for">
     <button type="button" data-show="" aria-pressed="true">All</button>
     <button type="button" data-show="Windows" aria-pressed="false">Windows</button>
@@ -79,6 +80,17 @@
       const releases = newestFirst(all).filter((r) => !r.draft && !r.prerelease);
       if (!releases.length) return fallback("No releases yet.");
       list.replaceChildren();
+      // One button per platform, so nobody has to dig through the versions below.
+      const latest = document.getElementById("latest");
+      for (const [platform, pattern] of Object.entries(PLATFORMS)) {
+        const release = releases.find((r) => r.assets.some((a) => pattern.test(a.name)));
+        if (!release) continue;
+        const link = make("a", platform, latest.querySelector("div"));
+        link.className = "btn";
+        link.href = release.assets.find((a) => pattern.test(a.name)).browser_download_url;
+        make("small", versionOf(release), link);
+        latest.hidden = false;
+      }
       for (const release of releases) {
         const card = make("article", "", list);
         card.id = release.tag_name;

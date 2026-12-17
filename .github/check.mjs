@@ -21,5 +21,14 @@ for (const [, path] of readFileSync("sitemap.xml", "utf8").matchAll(/<loc>https:
   if (!exists(path)) problems.push(`sitemap.xml: missing ${path}`);
 }
 
+// Inline scripts share one global scope with site.js, so a repeated name stops the whole page script.
+for (const [, code, page] of ["releases.html", "index.html"].flatMap((page) => [...readFileSync(page, "utf8").matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => [...m, page]))) {
+  try {
+    new Function(readFileSync("site.js", "utf8") + "\n" + code);
+  } catch (error) {
+    problems.push(`${page}: ${error.message}`);
+  }
+}
+
 console.log(problems.join("\n") || "All links, structured data and sitemap entries are fine.");
 process.exit(problems.length ? 1 : 0);
