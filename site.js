@@ -68,3 +68,11 @@ api("/releases/latest")
     set("[data-download]", (a) => (a.href = releasesUrl));
     set("[data-download-label]", (el) => (el.textContent = el.closest(".menu") ? "Coming soon" : "Windows app coming soon"));
   });
+
+// Links that leave the site open in a new tab; downloads stay here. Checked on click, so added links count too.
+document.addEventListener("click", (event) => {
+  const a = event.target.closest("a[href]");
+  if (!a || a.host === location.host || /\/releases\/.*download\//.test(a.href)) return;
+  a.target = "_blank";
+  a.rel = "noopener";
+});
