@@ -1,7 +1,25 @@
 // Header, footer and everything read from GitHub, shared by all pages.
 const REPO = "dltrwrd/Yomikai"; // the one place to change if the public repository is renamed
 const releasesUrl = `https://github.com/${REPO}/releases`;
-const api = (path) => fetch(`https://api.github.com/repos/${REPO}${path}`).then((r) => (r.ok ? r.json() : Promise.reject(r.status)));
+// GitHub allows 60 calls an hour per visitor, so answers are kept for 10 minutes and reused if it refuses.
+const api = async (path) => {
+  const key = `gh:${path}`;
+  let saved;
+  try {
+    saved = JSON.parse(localStorage.getItem(key));
+  } catch {} // storage is blocked or the entry is unreadable
+  if (saved && Date.now() - saved.at < 600000) return saved.data;
+  const response = await fetch(`https://api.github.com/repos/${REPO}${path}`).catch(() => null);
+  if (!response?.ok) {
+    if (saved) return saved.data;
+    throw response?.status;
+  }
+  const data = await response.json();
+  try {
+    localStorage.setItem(key, JSON.stringify({ at: Date.now(), data }));
+  } catch {}
+  return data;
+};
 const set = (selector, run) => document.querySelectorAll(selector).forEach(run);
 const versionOf = (release) => release.tag_name.replace(/^v/, "");
 
