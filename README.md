@@ -49,7 +49,7 @@ The Windows app also:
 | Platform | How to get it |
 | --- | --- |
 | Windows 10 and 11 | [Installer](https://github.com/dltrwrd/Yomikai/releases/latest/download/Yomikai-Setup.exe) |
-| Android | Open [yomikai.xyz](https://yomikai.xyz), then **Install app** |
+| Android | Download `Yomikai.apk` from [yomikai.cloud](https://yomikai.cloud) |
 | iPhone and iPad | Open [yomikai.xyz](https://yomikai.xyz), then **Add to Home Screen** |
 | macOS and Linux | Use the [web app](https://yomikai.xyz) |
 
