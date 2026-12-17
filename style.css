@@ -192,3 +192,23 @@ kbd, code { display: inline-block; min-width: 26px; padding: 1px 7px; border-rad
 .toc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
 .toc a { padding: 6px 14px; border-radius: 999px; background: var(--panel); font-size: 14px; font-weight: 600; text-decoration: none; }
 .toc a:hover { background: var(--raised); }
+.sub { color: var(--muted); max-width: 56ch; margin: 18px auto 0; }
+.sub a, .note a { color: #f87171; }
+.compare { max-width: 760px; margin: 36px auto 0; }
+td.yes { color: var(--text); font-weight: 700; }
+.get-phone { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 64px; align-items: center; justify-content: center; max-width: 860px; margin-inline: auto; }
+.get-phone h3 { margin-top: 28px; font-size: 1.15rem; }
+.get-phone p { color: var(--muted); margin-top: 6px; max-width: 52ch; }
+.get-phone .actions { justify-content: flex-start; margin-top: 14px; }
+.get-phone .note { font-size: 14px; margin-top: 12px; }
+.qr { text-align: center; font-size: 14px; color: var(--muted); }
+.qr img { width: 200px; height: 200px; padding: 12px; border-radius: 12px; background: #fff; margin-bottom: 10px; }
+.news { list-style: none; padding: 0; max-width: 640px; margin: 36px auto 0; display: grid; gap: 10px; text-align: left; }
+.news li { padding: 16px 20px; border-radius: 12px; background: var(--panel); font-weight: 600; }
+.news small { display: block; margin-top: 4px; font-size: 13px; font-weight: 500; color: var(--muted); }
+.sums { max-width: 640px; margin: 24px auto 0; text-align: left; }
+.sums dt { margin-top: 12px; font-size: 14px; font-weight: 800; }
+.sums dd { font: 13px/1.6 ui-monospace, Consolas, monospace; color: var(--muted); overflow-wrap: anywhere; }
+@media (max-width: 860px) { .get-phone { grid-template-columns: 1fr; gap: 28px; } }
+/* Someone already on a phone has nothing to scan. */
+@media (max-width: 600px) { .qr { display: none; } .compare th, .compare td { padding: 9px 8px; font-size: 13px; } }

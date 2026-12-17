@@ -43,6 +43,7 @@
       <a class="btn" href="https://yomikai.xyz">Open in browser</a>
     </div>
     <p class="note" data-version role="status">Free for Windows 10 and 11</p>
+    <p class="note">By downloading, you agree to the <a href="https://yomikai.xyz/terms">Terms</a> and <a href="https://yomikai.xyz/privacy">Privacy Policy</a>.</p>
     <div class="showcase">
       <figure class="window"><div class="bar"><i></i><i></i><i></i></div><img src="assets/shot-home.jpg" width="1440" height="900" alt="Yomikai home screen with a featured anime and the trending list" fetchpriority="high"></figure>
       <div class="phone"><img src="assets/shot-phone.jpg" width="390" height="844" alt="Yomikai on a phone"></div>
@@ -86,6 +87,54 @@
     </div>
   </section>
 
+  <section class="center" id="compare">
+    <h2>App or <span>browser?</span></h2>
+    <p class="sub">Your account and library are the same on both.</p>
+    <div class="scroll compare">
+      <table>
+        <tr><th scope="col">What you get</th><th scope="col">Desktop app</th><th scope="col">Browser</th></tr>
+        <tr><td>Anime, manga and synced progress</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+        <tr><td>Ad pop-up windows stopped</td><td class="yes">Yes</td><td>Depends on your browser</td></tr>
+        <tr><td>Discord presence</td><td class="yes">Yes</td><td>No</td></tr>
+        <tr><td>Floating player with subtitles</td><td class="yes">Yes, on Windows</td><td>Chrome and Edge</td></tr>
+        <tr><td>Its own window that remembers its size</td><td class="yes">Yes</td><td>No</td></tr>
+        <tr><td>Nothing to install</td><td>No</td><td class="yes">Yes</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="get-phone" id="phone">
+    <figure class="qr"><img src="assets/qr.svg" width="200" height="200" alt="QR code that opens yomikai.cloud on your phone" loading="lazy"><figcaption>Scan with your phone camera</figcaption></figure>
+    <div>
+      <h2>Take it <span>on your phone</span></h2>
+      <h3>Android</h3>
+      <p>Install the app straight from the APK file.</p>
+      <p class="actions"><a class="btn btn-red" data-apk href="https://yomikai.xyz">Download the Android app</a></p>
+      <h3>iPhone and iPad</h3>
+      <p>Open yomikai.xyz in Safari, tap Share, then Add to Home Screen. No computer needed and it does not expire.</p>
+      <p class="actions"><a class="btn" href="https://yomikai.xyz">Open yomikai.xyz</a><a class="btn" href="docs-install.html#ios">Install the IPA instead (beta)</a></p>
+      <p class="note">The IPA needs a computer with AltStore or Sideloadly, and a refresh every 7 days.</p>
+    </div>
+  </section>
+
+  <section class="center" id="safety">
+    <h2>Is it <span>safe to install?</span></h2>
+    <p class="sub">Your system warns you because the apps are not signed with a paid certificate yet.</p>
+    <div class="grid">
+      <article><h3>Windows</h3><p>SmartScreen may appear. Choose “More info”, then “Run anyway”.</p></article>
+      <article><h3>macOS</h3><p>Open System Settings, Privacy &amp; Security, then choose “Open Anyway”.</p></article>
+      <article><h3>Android</h3><p>Allow your browser to install unknown apps, then open the APK.</p></article>
+    </div>
+    <p class="sub">Only install files from this page or our <a data-repo href="#">GitHub releases</a>.</p>
+    <details class="sums" hidden><summary>Check your download (SHA-256)</summary><p>On Windows, run <code>Get-FileHash .\Yomikai-Setup.exe</code> and compare.</p><dl></dl></details>
+  </section>
+
+  <section class="center" id="new" hidden>
+    <h2>What is <span>new</span></h2>
+    <ul class="news"></ul>
+    <p class="note"><a href="releases.html">See all releases</a></p>
+  </section>
+
   <section class="faq wrap" id="faq">
     <h2>Common <span>questions</span></h2>
     <details><summary>What is Yomikai?</summary><p>Yomikai is an app for watching anime and reading manga and manhwa in one library. It remembers your episode and chapter, and syncs with MyAnimeList and AniList.</p></details>
@@ -103,6 +152,8 @@
       <a class="btn btn-red" data-download href="#"><span data-download-label>Download for Windows</span></a>
       <a class="btn" data-repo href="#">★ Star on GitHub</a>
     </div>
+    <p class="note">By downloading, you agree to the <a href="https://yomikai.xyz/terms">Terms</a> and <a href="https://yomikai.xyz/privacy">Privacy Policy</a>.</p>
+    <p class="sub">Questions or ideas? <a href="https://discord.gg/CtyrFzNvph" rel="noopener">Join the Discord</a>. Supporters keep the servers running and get extra anime sources: <a href="https://yomikai.xyz/supporter">become a Supporter</a>.</p>
   </div>
 </main>
 

@@ -40,7 +40,7 @@ document.querySelector("header").innerHTML = `<a class="brand" href="./"><img sr
 </div>
   </div>
 </nav>`;
-document.querySelector("footer").innerHTML = `<p class="links"><a href="./#faq">FAQ</a><a href="docs.html">Docs</a><a href="releases.html">Releases</a><a href="https://discord.gg/CtyrFzNvph" rel="noopener">Discord</a><a href="https://yomikai.xyz">Web app</a></p>
+document.querySelector("footer").innerHTML = `<p class="links"><a href="./#faq">FAQ</a><a href="docs.html">Docs</a><a href="releases.html">Releases</a><a href="https://discord.gg/CtyrFzNvph" rel="noopener">Discord</a><a href="https://yomikai.xyz">Web app</a><a href="https://yomikai.xyz/privacy">Privacy</a><a href="https://yomikai.xyz/terms">Terms</a><a href="https://yomikai.xyz/dmca">DMCA</a></p>
 <p>© ${new Date().getFullYear()} Yomikai. Anime and manga titles and artwork belong to their owners.</p>`;
 
 const DOCS = [
@@ -155,6 +155,33 @@ api("/releases/latest")
     set("[data-download-label]", (el) => (el.textContent = el.closest(".menu") ? "Coming soon" : "Windows app coming soon"));
   });
 
+// Release text comes from GitHub, so it only ever goes in as text.
+const make = (tag, text) => Object.assign(document.createElement(tag), { textContent: text });
+function showNews(releases) {
+  const section = document.querySelector("#new");
+  if (!section) return;
+  const lines = new Map();
+  for (const release of releases) {
+    for (const [, line] of (release.body || "").matchAll(/^- (.+?)\r?$/gm)) {
+      if (!/^small fixes and improvements/i.test(line) && !lines.has(line)) lines.set(line, release);
+    }
+  }
+  for (const [line, release] of [...lines].slice(0, 3)) {
+    const platform = release.tag_name.startsWith("android-") ? "Android" : release.tag_name.startsWith("ios-") ? "iPhone and iPad" : "Desktop";
+    const item = make("li", line);
+    item.append(make("small", `${platform} ${versionOf(release)}`));
+    section.querySelector(".news").append(item);
+  }
+  section.hidden = !lines.size;
+}
+function showSums(found) {
+  const box = document.querySelector(".sums");
+  const signed = found.filter(({ file }) => file.digest?.startsWith("sha256:"));
+  if (!box || !signed.length) return;
+  for (const { file } of signed) box.querySelector("dl").append(make("dt", file.name), make("dd", file.digest.slice(7)));
+  box.hidden = false;
+}
+
 // Phone releases are never marked latest and Mac is not in every release, so each file is found in the list.
 api("/releases?per_page=50")
   .then((all) => {
@@ -165,6 +192,10 @@ api("/releases?per_page=50")
         if (file) return { release, file };
       }
     };
+    const apk = find("\\.apk$");
+    if (apk) set("[data-apk]", (a) => (a.href = apk.file.browser_download_url));
+    showNews(releases);
+    showSums(["Setup\\.exe$", "\\.apk$", "\\.dmg$", "\\.AppImage$", "\\.ipa$"].map(find).filter(Boolean));
     set(".menu [data-asset]", (a) => {
       const found = find(a.dataset.asset);
       if (!found) return;
