@@ -1,9 +1,9 @@
 # Yomikai
 
-> Yomikai is an app for watching anime and reading manga and manhwa in one library. The desktop app is free for Windows 10 and 11; the web app is at https://yomikai.xyz.
+> Yomikai is an app for watching anime and reading manga and manhwa in one library. The apps are free for Windows 10 and 11 and Android, with beta builds for macOS, Linux, iPhone and iPad; the web app is at https://yomikai.xyz.
 
 ## Pages
-- [Download](https://yomikai.cloud/): the Windows installer, screenshots and common questions
+- [Download](https://yomikai.cloud/): apps for every platform, screenshots and common questions
 - [Introduction](https://yomikai.cloud/docs.html): What Yomikai is, where it runs, and where to find help with installing, watching, reading and your library.
 - [Install and update](https://yomikai.cloud/docs-install.html): Install Yomikai on Windows or Android, add it to an iPhone home screen, keep it updated and uninstall it.
 - [Account and library](https://yomikai.cloud/docs-account.html): Sign in to Yomikai with Google, organise your library, and connect MyAnimeList or AniList.

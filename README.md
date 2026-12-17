@@ -9,14 +9,14 @@ Your episode and chapter, saved on every device.
 
 [![Latest release](https://img.shields.io/github/v/release/dltrwrd/Yomikai?style=flat-square&color=dc2626&label=version)](https://github.com/dltrwrd/Yomikai/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/dltrwrd/Yomikai/total?style=flat-square&color=dc2626)](https://github.com/dltrwrd/Yomikai/releases)
-![Windows 10 and 11](https://img.shields.io/badge/Windows-10%20%7C%2011-dc2626?style=flat-square)
+![Windows, Android, macOS, Linux, iOS](https://img.shields.io/badge/platforms-Windows%20%7C%20Android%20%7C%20macOS%20%7C%20Linux%20%7C%20iOS-dc2626?style=flat-square)
 [![Discord](https://img.shields.io/badge/Discord-join-dc2626?style=flat-square&logo=discord&logoColor=white)](https://discord.gg/CtyrFzNvph)
 
-### [Download for Windows](https://github.com/dltrwrd/Yomikai/releases/latest/download/Yomikai-Setup.exe)
+### [Download for Windows](https://github.com/dltrwrd/Yomikai/releases/latest/download/Yomikai-Setup.exe) · [Other platforms](https://yomikai.cloud/#phone)
 
 [Website](https://yomikai.cloud) · [Web app](https://yomikai.xyz) · [Docs](https://yomikai.cloud/docs.html) · [Releases](https://yomikai.cloud/releases.html)
 
-<img src="assets/shot-home.jpg" alt="Yomikai home screen with a featured anime and the trending list" width="900">
+<img src="assets/og.jpg" alt="Yomikai on desktop and phone" width="900">
 
 </div>
 
@@ -27,7 +27,7 @@ Your episode and chapter, saved on every device.
 - **Syncs** with MyAnimeList and AniList
 - **Watch together** in Hangout rooms with screen share, voice and chat
 
-The Windows app also:
+The desktop app also:
 
 - blocks pop-up windows from ads
 - signs you in through your own browser
@@ -42,16 +42,15 @@ The Windows app also:
 
 ## Install
 
-1. Download `Yomikai-Setup.exe` and open it.
-2. If Windows says it protected your PC, choose **More info**, then **Run anyway**. The installer is not code-signed yet, so only run a copy downloaded from here or from [yomikai.cloud](https://yomikai.cloud).
-3. Later versions install from inside the app.
-
 | Platform | How to get it |
 | --- | --- |
 | Windows 10 and 11 | [Installer](https://github.com/dltrwrd/Yomikai/releases/latest/download/Yomikai-Setup.exe) |
-| Android | Download `Yomikai.apk` from [yomikai.cloud](https://yomikai.cloud) |
-| iPhone and iPad | Open [yomikai.xyz](https://yomikai.xyz), then **Add to Home Screen** |
-| macOS and Linux | Use the [web app](https://yomikai.xyz) |
+| Android | `Yomikai.apk` from [yomikai.cloud](https://yomikai.cloud/#phone) |
+| macOS (beta) | `Yomikai.dmg` from [yomikai.cloud](https://yomikai.cloud) |
+| Linux (beta) | `Yomikai.AppImage` from [yomikai.cloud](https://yomikai.cloud) |
+| iPhone and iPad | Open [yomikai.xyz](https://yomikai.xyz), then **Add to Home Screen**. A [sideloaded IPA](https://yomikai.cloud/docs-install.html#ios) is in beta. |
+
+The apps are not code-signed yet, so your system warns you the first time. The [install guide](https://yomikai.cloud/docs-install.html) shows what to choose. Only run files downloaded from here or from [yomikai.cloud](https://yomikai.cloud).
 
 ## Help
 
@@ -61,4 +60,4 @@ If Yomikai is useful to you, a ★ helps other people find it.
 
 ---
 
-<sub>This repository holds the website and the releases of the desktop app. Anime and manga titles and artwork belong to their owners.</sub>
+<sub>This repository holds the website and the releases of the Yomikai apps. Anime and manga titles and artwork belong to their owners.<br>[Privacy](https://yomikai.xyz/privacy) · [Terms](https://yomikai.xyz/terms) · [DMCA](https://yomikai.xyz/dmca)</sub>
