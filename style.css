@@ -115,7 +115,7 @@ footer { padding-block: 36px 48px; font-size: 14px; color: var(--muted); text-al
 .page time { display: block; font-size: 14px; color: var(--muted); }
 .page .files { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 .page .files .btn { height: 40px; padding: 0 16px; font-size: 14px; }
-.filters { display: flex; gap: 8px; margin-top: 24px; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
 .filters button { padding: 7px 16px; border: 0; border-radius: 999px; background: var(--panel); color: var(--muted); font: 700 14px Figtree, system-ui, sans-serif; cursor: pointer; }
 .filters button[aria-pressed="true"] { background: var(--red); color: #fff; }
 
@@ -169,3 +169,26 @@ kbd, code { display: inline-block; min-width: 26px; padding: 1px 7px; border-rad
   .side summary { display: list-item; }
   .side details[open] > div { margin-top: 12px; }
 }
+
+.steps { counter-reset: step; list-style: none; }
+.docs article .steps { padding-left: 0; }
+.docs article .steps li { counter-increment: step; position: relative; margin-top: 22px; padding-left: 44px; }
+.steps li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--red); color: #fff; font: 800 14px/28px Figtree, system-ui, sans-serif; text-align: center; }
+.docs article .steps li > p { margin-top: 1px; }
+.guide { margin: 14px 0 0; }
+.guide img { max-width: min(420px, 100%); border: 1px solid var(--line); border-radius: 12px; }
+.guide figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); }
+.dialog { max-width: 420px; padding: 18px; border: 1px solid #34323d; border-radius: 12px; background: var(--panel); }
+.docs article .dialog p { margin-top: 6px; font-size: 14px; }
+.dialog > div:not(.row) { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+.dialog > div > span, .dialog.drag > span { padding: 6px 14px; border-radius: 8px; background: var(--raised); font-size: 14px; font-weight: 700; color: var(--muted); }
+.dialog .hit { display: inline-block; padding: 6px 14px; border-radius: 8px; background: var(--raised); font-size: 14px; font-weight: 800; color: #fff; outline: 2px solid var(--red); outline-offset: 2px; }
+.dialog .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 2px; font-size: 14px; font-weight: 700; }
+.dialog .row + .row { border-top: 1px solid var(--line); }
+.switch { width: 40px; height: 22px; border-radius: 999px; background: var(--red); outline: 2px solid var(--red); outline-offset: 2px; position: relative; flex: none; }
+.switch::after { content: ""; position: absolute; top: 3px; right: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; }
+.dialog.drag { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 14px; }
+.dialog.drag i { font-style: normal; font-size: 24px; color: #f87171; }
+.toc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.toc a { padding: 6px 14px; border-radius: 999px; background: var(--panel); font-size: 14px; font-weight: 600; text-decoration: none; }
+.toc a:hover { background: var(--raised); }

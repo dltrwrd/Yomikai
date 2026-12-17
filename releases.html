@@ -30,10 +30,12 @@
 <header class="wrap"></header>
 <main class="wrap page">
   <h1>What’s <span>new</span></h1>
-  <p class="lead">Every version of the desktop, Android and iOS apps. Installed apps tell you when there is a new one.</p>
+  <p class="lead">Every version of the Yomikai apps. Installed apps tell you when there is a new one.</p>
   <div class="filters" role="group" aria-label="Show releases for">
     <button type="button" data-show="" aria-pressed="true">All</button>
-    <button type="button" data-show="Desktop" aria-pressed="false">Desktop</button>
+    <button type="button" data-show="Windows" aria-pressed="false">Windows</button>
+    <button type="button" data-show="macOS" aria-pressed="false">macOS</button>
+    <button type="button" data-show="Linux" aria-pressed="false">Linux</button>
     <button type="button" data-show="Android" aria-pressed="false">Android</button>
     <button type="button" data-show="iOS" aria-pressed="false">iOS</button>
   </div>
@@ -57,12 +59,21 @@
     const p = make("p", text + " ", list);
     make("a", "See releases on GitHub", p).href = releasesUrl;
   };
+  // A filter keeps the versions that have a file for that platform, and shows only that file.
   document.querySelectorAll("[data-show]").forEach((button) =>
     button.addEventListener("click", () => {
+      const show = button.dataset.show;
       document.querySelectorAll("[data-show]").forEach((other) => other.setAttribute("aria-pressed", other === button));
-      list.querySelectorAll("article").forEach((card) => (card.hidden = !!button.dataset.show && card.dataset.platform !== button.dataset.show));
+      list.querySelectorAll("article").forEach((card) => {
+        const files = [...card.querySelectorAll("[data-platform]")];
+        files.forEach((file) => (file.hidden = !!show && file.dataset.platform !== show));
+        card.hidden = !!show && !files.some((file) => !file.hidden);
+        card.querySelector("h2").textContent = `${show || card.dataset.kind} ${card.dataset.version}`;
+      });
     }),
   );
+  // Which platform a file belongs to; one desktop release carries several.
+  const PLATFORMS = { Windows: /\.exe$/, macOS: /\.dmg$/, Linux: /\.AppImage$/, Android: /\.apk$/, iOS: /\.ipa$/ };
   api("/releases?per_page=30")
     .then((all) => {
       const releases = newestFirst(all).filter((r) => !r.draft && !r.prerelease);
@@ -71,8 +82,9 @@
       for (const release of releases) {
         const card = make("article", "", list);
         card.id = release.tag_name;
-        card.dataset.platform = release.tag_name.startsWith("android-") ? "Android" : release.tag_name.startsWith("ios-") ? "iOS" : "Desktop";
-        make("h2", `${card.dataset.platform} ${versionOf(release)}`, card);
+        card.dataset.kind = release.tag_name.startsWith("android-") ? "Android" : release.tag_name.startsWith("ios-") ? "iOS" : "Desktop";
+        card.dataset.version = versionOf(release);
+        make("h2", `${card.dataset.kind} ${versionOf(release)}`, card);
         make("time", new Date(release.published_at).toLocaleDateString("en", { dateStyle: "long" }), card).dateTime = release.published_at;
         notes(release.body, card);
         const files = make("div", "", card);
@@ -81,6 +93,7 @@
           const link = make("a", `${asset.name} (${(asset.size / 1048576).toFixed(1)} MB)`, files);
           link.className = "btn";
           link.href = asset.browser_download_url;
+          link.dataset.platform = Object.keys(PLATFORMS).find((name) => PLATFORMS[name].test(asset.name)) ?? "";
         }
       }
     })
