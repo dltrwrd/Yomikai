@@ -31,6 +31,11 @@
 <main class="wrap page">
   <h1>What’s <span>new</span></h1>
   <p class="lead">Every version of the Windows and Android apps. Installed apps tell you when there is a new one.</p>
+  <div class="filters" role="group" aria-label="Show releases for">
+    <button type="button" data-show="" aria-pressed="true">All</button>
+    <button type="button" data-show="Windows" aria-pressed="false">Windows</button>
+    <button type="button" data-show="Android" aria-pressed="false">Android</button>
+  </div>
   <div id="list" aria-live="polite"><p class="note">Loading releases…</p></div>
 </main>
 <footer class="wrap"><p class="links"><a href="./">Yomikai</a><a href="docs.html">Docs</a><a href="releases.html">Releases</a><a href="https://yomikai.xyz">Web app</a></p></footer>
@@ -51,14 +56,21 @@
     const p = make("p", text + " ", list);
     make("a", "See releases on GitHub", p).href = releasesUrl;
   };
+  document.querySelectorAll("[data-show]").forEach((button) =>
+    button.addEventListener("click", () => {
+      document.querySelectorAll("[data-show]").forEach((other) => other.setAttribute("aria-pressed", other === button));
+      list.querySelectorAll("article").forEach((card) => (card.hidden = !!button.dataset.show && card.dataset.platform !== button.dataset.show));
+    }),
+  );
   api("/releases?per_page=30")
     .then((all) => {
-      const releases = all.filter((r) => !r.draft && !r.prerelease);
+      const releases = newestFirst(all).filter((r) => !r.draft && !r.prerelease);
       if (!releases.length) return fallback("No releases yet.");
       list.replaceChildren();
       for (const release of releases) {
         const card = make("article", "", list);
         card.id = release.tag_name;
+        card.dataset.platform = release.tag_name.startsWith("android-") ? "Android" : "Windows";
         make("h2", (release.tag_name.startsWith("android-") ? "Android " : "Windows ") + versionOf(release), card);
         make("time", new Date(release.published_at).toLocaleDateString("en", { dateStyle: "long" }), card).dateTime = release.published_at;
         notes(release.body, card);

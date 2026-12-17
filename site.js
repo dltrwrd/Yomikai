@@ -21,6 +21,7 @@ const api = async (path) => {
   return data;
 };
 const set = (selector, run) => document.querySelectorAll(selector).forEach(run);
+const newestFirst = (all) => [...all].sort((a, b) => b.published_at.localeCompare(a.published_at));
 const versionOf = (release) => release.tag_name.replace(/^(android-)?v/, "");
 
 document.querySelector("header").innerHTML = `<a class="brand" href="./"><img src="assets/wordmark.png" alt="Yomikai" width="473" height="143"></a>
@@ -41,6 +42,49 @@ document.querySelector("header").innerHTML = `<a class="brand" href="./"><img sr
 </nav>`;
 document.querySelector("footer").innerHTML = `<p class="links"><a href="./#faq">FAQ</a><a href="docs.html">Docs</a><a href="releases.html">Releases</a><a href="https://discord.gg/CtyrFzNvph" rel="noopener">Discord</a><a href="https://yomikai.xyz">Web app</a></p>
 <p>© ${new Date().getFullYear()} Yomikai. Anime and manga titles and artwork belong to their owners.</p>`;
+
+const DOCS = [
+  ["Getting started", [["docs.html", "Introduction"], ["docs-install.html", "Install and update"], ["docs-account.html", "Account and library"]]],
+  ["Using Yomikai", [["docs-watching.html", "Watching anime"], ["docs-reading.html", "Reading manga"], ["docs-together.html", "Hangouts, chat and Discord"], ["docs-shortcuts.html", "Keyboard shortcuts"]]],
+  ["Help", [["docs-help.html", "Troubleshooting"]]],
+];
+// Hosts may serve pages with or without ".html".
+const pageName = location.pathname.split("/").pop().replace(/\.html$/, "");
+const docs = document.querySelector("main.docs");
+if (docs) {
+  const flat = DOCS.flatMap(([, links]) => links);
+  const at = Math.max(0, flat.findIndex(([file]) => file.replace(/\.html$/, "") === pageName));
+  const link = ([file, name], current) => `<a href="${file}"${current ? ' aria-current="page"' : ""}>${name}</a>`;
+  const article = docs.querySelector("article");
+  const side = document.createElement("nav");
+  side.className = "side";
+  side.setAttribute("aria-label", "Documentation");
+  side.innerHTML = `<details><summary>${flat[at][1]}</summary><div>${DOCS.map(([group, links]) => `<p>${group}</p>${links.map((l) => link(l, l === flat[at])).join("")}`).join("")}</div></details>`;
+  // Open beside the article on wide screens, folded into a menu on narrow ones.
+  const wide = matchMedia("(min-width: 861px)");
+  const fold = () => (side.firstChild.open = wide.matches);
+  wide.addEventListener("change", fold);
+  fold();
+  const toc = document.createElement("aside");
+  toc.className = "onpage";
+  const headings = [...article.querySelectorAll("h2[id]")];
+  toc.innerHTML = `<p>On this page</p>${headings.map((h) => `<a href="#${h.id}">${h.textContent}</a>`).join("")}`;
+  docs.prepend(side);
+  docs.append(toc);
+  article.insertAdjacentHTML("beforeend", `<div class="pager">${[at - 1, at + 1].map((i, n) => flat[i] ? `<a href="${flat[i][0]}"><small>${n ? "Next" : "Previous"}</small>${flat[i][1]}</a>` : "<span></span>").join("")}</div>`);
+  // The content arrived after the browser looked for the #section.
+  if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  const spy = new IntersectionObserver((entries) => {
+    for (const entry of entries.filter((e) => e.isIntersecting)) {
+      toc.querySelectorAll("a").forEach((a) => a.classList.toggle("on", a.hash === `#${entry.target.id}`));
+    }
+  }, { rootMargin: "0px 0px -70% 0px" });
+  headings.forEach((h) => spy.observe(h));
+}
+document.querySelectorAll("header nav > a").forEach((a) => {
+  const name = a.getAttribute("href").replace(/\.html$/, "");
+  if (name === pageName || (docs && name === "docs")) a.setAttribute("aria-current", "page");
+});
 
 // The hero menu is a copy of the header one.
 const hero = document.querySelector("main .dropdown");
@@ -65,14 +109,42 @@ set(".dropdown", (dropdown) => {
   });
 });
 
-set("[data-repo]", (a) => (a.href = `https://github.com/${REPO}`));
 set("[data-download]", (a) => (a.href = `${releasesUrl}/latest/download/Yomikai-Setup.exe`));
+
+// The main button follows the visitor's device; the arrow still lists every platform.
+const ua = navigator.userAgent;
+const device = /Android/i.test(ua) ? "android"
+  : /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? "ios" // iPads say Macintosh
+  : /Macintosh/.test(ua) ? "mac"
+  : /Linux|CrOS/.test(ua) ? "linux"
+  : "windows";
+const DEVICES = {
+  android: ["Open the web app", "Free for Android", 'a[data-android]'],
+  ios: ["Open the web app", "On iPhone and iPad, choose Share, then Add to Home Screen", null],
+  mac: ["Open the web app", "No Mac app yet. Yomikai works in your browser", null],
+  linux: ["Open the web app", "No Linux app yet. Yomikai works in your browser", null],
+};
+const ICONS = { android: "[data-android] svg", ios: ".menu a:last-child svg", mac: '[data-asset*="dmg"] svg', linux: '[data-asset*="AppImage"] svg' };
+function mainButton(label, href) {
+  set("main [data-download]", (a) => {
+    a.href = href;
+    a.querySelector("[data-download-label]").textContent = label;
+    a.querySelector("svg")?.replaceWith(document.querySelector(`header ${ICONS[device]}`).cloneNode(true));
+  });
+}
+if (device !== "windows") {
+  mainButton(DEVICES[device][0], "https://yomikai.xyz");
+  set("[data-version]", (el) => (el.textContent = DEVICES[device][1]));
+  set('.actions > a[href="https://yomikai.xyz"]', (a) => (a.hidden = true)); // the main button already opens it
+}
+
+set("[data-repo]", (a) => (a.href = `https://github.com/${REPO}`));
 
 api("").then((repo) => repo.stargazers_count && set("[data-stars]", (el) => (el.textContent = repo.stargazers_count))).catch(() => {});
 
 api("/releases/latest")
   .then((release) => {
-    set("[data-version]", (el) => (el.textContent = `Version ${versionOf(release)}, free for Windows 10 and 11`));
+    if (device === "windows") set("[data-version]", (el) => (el.textContent = `Version ${versionOf(release)}, free for Windows 10 and 11`));
     set(".menu [data-asset]", (a) => {
       const file = release.assets.find((asset) => new RegExp(a.dataset.asset).test(asset.name));
       if (!file) return;
@@ -81,7 +153,7 @@ api("/releases/latest")
     });
   })
   .catch((status) => {
-    if (status !== 404) return; // The download link still works without the version text.
+    if (status !== 404 || device !== "windows") return; // The download link still works without the version text.
     set("[data-version]", (el) => (el.textContent = "The Windows app is coming soon. Yomikai already works in your browser."));
     set("[data-download]", (a) => (a.href = releasesUrl));
     set("[data-download-label]", (el) => (el.textContent = el.closest(".menu") ? "Coming soon" : "Windows app coming soon"));
@@ -90,9 +162,10 @@ api("/releases/latest")
 // Android releases are never marked latest, so they are looked up in the list.
 api("/releases?per_page=30")
   .then((all) => {
-    const release = all.find((r) => !r.draft && !r.prerelease && r.tag_name.startsWith("android-v"));
+    const release = newestFirst(all).find((r) => !r.draft && !r.prerelease && r.tag_name.startsWith("android-v"));
     const file = release?.assets.find((asset) => asset.name.endsWith(".apk"));
     if (!file) return;
+    if (device === "android") mainButton("Download for Android", file.browser_download_url);
     set(".menu [data-android]", (a) => {
       a.href = file.browser_download_url;
       a.querySelector("small").textContent = `Download APK ${versionOf(release)}`;

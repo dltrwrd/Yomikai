@@ -4,7 +4,14 @@
 
 ## Pages
 - [Download](https://yomikai.cloud/): the Windows installer, screenshots and common questions
-- [Docs](https://yomikai.cloud/docs.html): install, updates, signing in, phones, troubleshooting, uninstall
+- [Introduction](https://yomikai.cloud/docs.html): What Yomikai is, where it runs, and where to find help with installing, watching, reading and your library.
+- [Install and update](https://yomikai.cloud/docs-install.html): Install Yomikai on Windows or Android, add it to an iPhone home screen, keep it updated and uninstall it.
+- [Account and library](https://yomikai.cloud/docs-account.html): Sign in to Yomikai with Google, organise your library, and connect MyAnimeList or AniList.
+- [Watching anime](https://yomikai.cloud/docs-watching.html): Switch between sub and dub, change server when a video fails, and use the Yomikai player keys.
+- [Reading manga](https://yomikai.cloud/docs-reading.html): Choose webtoon or paged reading, set the page width, and move through chapters with the keyboard.
+- [Hangouts, chat and Discord](https://yomikai.cloud/docs-together.html): Watch together in Hangout rooms, format chat messages, and show what you have open on Discord.
+- [Keyboard shortcuts](https://yomikai.cloud/docs-shortcuts.html): Keyboard shortcuts for moving around Yomikai and managing your library.
+- [Troubleshooting](https://yomikai.cloud/docs-help.html): Fix offline errors, videos that do not play, sign-in problems and install warnings in Yomikai.
 - [Releases](https://yomikai.cloud/releases.html): changelog of every version
 
 ## Common questions

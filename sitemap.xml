@@ -2,5 +2,12 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://yomikai.cloud/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://yomikai.cloud/docs.html</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://yomikai.cloud/docs-install.html</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://yomikai.cloud/docs-account.html</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://yomikai.cloud/docs-watching.html</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://yomikai.cloud/docs-reading.html</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://yomikai.cloud/docs-together.html</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://yomikai.cloud/docs-shortcuts.html</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://yomikai.cloud/docs-help.html</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://yomikai.cloud/releases.html</loc><lastmod>2026-12-17</lastmod></url>
 </urlset>
